@@ -85,8 +85,8 @@ assets/docs/*.pdf|docx     резюме
 - Цвета, кегли и отступы меняются в `assets/css/tokens.css`, не в разметке.
 - Новая страница копируется с любой существующей: шапка и подвал одинаковые,
   меняется `<main>`, `<title>` и мета-теги.
-- Снимки работ обновляются заменой файлов в `assets/img/`: `work-novo.jpg`,
-  `work-law.jpg`, `work-sarto.jpg`, `brand-board.jpg`, `forum-light.jpg`.
+- Снимки работ обновляются заменой файлов в `assets/img/`: `work-ke.jpg`,
+  `afisha-ke.jpg`, `work-novo.jpg`, `work-sarto.jpg`, `brand-board.jpg`.
 - Портрет — `assets/img/portrait.jpg` (используется на главной, «О себе» и в OG).
 
 ## Резюме
