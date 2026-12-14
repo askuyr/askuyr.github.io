@@ -522,6 +522,24 @@ a[target="_blank"]:not(.work__media)::after {
 .job__org { color: var(--on-dark-soft); font-size: var(--s-s); margin: 0.25rem 0 0.6rem; }
 .job p:last-child { color: var(--on-dark-soft); }
 
+/* ===== Сертификаты ===== */
+
+/* Сертификат приходит белым листом, поэтому подложка белая, а не бежевая */
+.cert {
+  margin: 2rem 0 0;
+  max-width: 46rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.cert img { display: block; width: 100%; height: auto; }
+.cert-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.cert-link:hover { text-decoration-color: currentColor; }
+
 /* ===== Контакты ===== */
 
 .contact__mail {
