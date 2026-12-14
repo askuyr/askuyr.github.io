@@ -419,6 +419,8 @@ a[target="_blank"]:not(.work__media)::after {
   padding: clamp(0.75rem, 2.5vw, 1.5rem);
 }
 .work__media:hover img.is-poster { transform: none; }
+/* Визитка 94 × 54 мм: кадр повторяет пропорцию файла, края не режутся */
+.work__media img.is-card { aspect-ratio: 1113 / 641; }
 
 .work__meta {
   display: flex;
