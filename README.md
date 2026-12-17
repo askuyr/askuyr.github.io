@@ -87,6 +87,7 @@ assets/docs/*.pdf|docx     резюме
   меняется `<main>`, `<title>` и мета-теги.
 - Снимки работ обновляются заменой файлов в `assets/img/`: `work-ke.jpg`,
   `afisha-ke.jpg`, `work-novo.jpg`, `work-sarto.jpg`, `brand-board.jpg`,
+  `vizitka-sarto-preview.jpg`, `vizitka-sarto-front.png`, `vizitka-sarto-back.png`,
   `vizitka-grigoryan-preview.jpg`, `vizitka-grigoryan-front.png`, `vizitka-grigoryan-back.png`.
 - Портрет — `assets/img/portrait.jpg` (используется на главной, «О себе» и в OG).
 
