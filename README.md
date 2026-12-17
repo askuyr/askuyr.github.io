@@ -12,8 +12,8 @@
 
 | Файл | Содержание |
 |---|---|
-| `index.html` | первый экран с именем и портретом, факты, пять работ, блок «о себе», контакты |
-| `works.html` | пять работ с описанием, ссылками и просмотром крупнее |
+| `index.html` | первый экран с именем и портретом, факты, семь работ, блок «о себе», контакты |
+| `works.html` | семь работ с описанием, ссылками и просмотром крупнее |
 | `about.html` | навыки, процесс, опыт, образование, общественная работа |
 | `contacts.html` | почта, телефон, GitHub, резюме PDF/DOCX, копирование почты |
 | `branding.html` | брендинг «Нового поколения»: знак в пяти вариантах, палитра |
@@ -86,7 +86,8 @@ assets/docs/*.pdf|docx     резюме
 - Новая страница копируется с любой существующей: шапка и подвал одинаковые,
   меняется `<main>`, `<title>` и мета-теги.
 - Снимки работ обновляются заменой файлов в `assets/img/`: `work-ke.jpg`,
-  `afisha-ke.jpg`, `work-novo.jpg`, `work-sarto.jpg`, `brand-board.jpg`.
+  `afisha-ke.jpg`, `work-novo.jpg`, `work-sarto.jpg`, `brand-board.jpg`,
+  `vizitka-grigoryan-preview.jpg`, `vizitka-grigoryan-front.png`, `vizitka-grigoryan-back.png`.
 - Портрет — `assets/img/portrait.jpg` (используется на главной, «О себе» и в OG).
 
 ## Резюме
