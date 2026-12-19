@@ -161,6 +161,9 @@ h3 {
 .bar__nav a[aria-current="page"] { color: var(--on-dark); border-bottom-color: var(--accent); }
 
 .bar__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.62rem 1.05rem;
   border: 1px solid var(--line-strong);
   font-family: var(--font-display);
@@ -175,7 +178,7 @@ h3 {
   display: none;
   position: relative;
   width: 44px;
-  height: 36px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line-strong);
   background: transparent;
@@ -189,8 +192,8 @@ h3 {
   background: var(--on-dark);
   transition: transform 0.22s var(--ease), opacity 0.22s var(--ease);
 }
-.bar__toggle span:nth-child(1) { top: 14px; }
-.bar__toggle span:nth-child(2) { top: 20px; }
+.bar__toggle span:nth-child(1) { top: 18px; }
+.bar__toggle span:nth-child(2) { top: 24px; }
 .bar__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
 .bar__toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
 
@@ -230,6 +233,9 @@ h3 {
   text-transform: uppercase;
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 0.25rem;
+  /* Зона нажатия 44 px: добираем сверху отступом, визуальный край не сдвигается */
+  padding-top: 1.2rem;
+  margin-top: -1.2rem;
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 .link:hover { border-bottom-color: var(--accent); color: var(--accent); }
@@ -307,7 +313,7 @@ a[target="_blank"]:not(.work__media)::after {
 
 .hero__name { display: flex; flex-direction: column; }
 
-.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1.25rem 0.75rem; }
 
 .hero__media {
   position: relative;
@@ -438,7 +444,7 @@ a[target="_blank"]:not(.work__media)::after {
 .work__body h3,
 .work__body h2 { font-size: var(--s-h3); margin-bottom: 0.75rem; }
 .work__body p { color: var(--on-dark-soft); max-width: 46ch; }
-.work__links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+.work__links { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
 
 /* ===== Светлая полоса ===== */
 
@@ -533,6 +539,7 @@ a[target="_blank"]:not(.work__media)::after {
 }
 .cert img { display: block; width: 100%; height: auto; }
 .cert-link {
+  padding-block: 0.7rem;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -544,12 +551,17 @@ a[target="_blank"]:not(.work__media)::after {
 
 .contact__mail {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1rem + 3.4vw, 3.5rem);
   line-height: 1;
   letter-spacing: -0.01em;
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 0.3rem;
+  /* Зона нажатия от 44 px без сдвига строки и подчёркивания */
+  padding-top: 1.2rem;
+  margin-top: -1.2rem;
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 .contact__mail:hover { color: var(--accent); border-bottom-color: var(--accent); }
@@ -572,6 +584,8 @@ a[target="_blank"]:not(.work__media)::after {
   color: var(--ash);
 }
 .contact__row dd { margin: 0; }
+/* Инлайновые ссылки: вертикальный padding расширяет зону нажатия, не меняя строку */
+.contact__row dd a { padding-block: 0.7rem; }
 
 /* ===== Подвал ===== */
 
@@ -593,9 +607,7 @@ a[target="_blank"]:not(.work__media)::after {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  align-items: center;
-  gap: 0.75rem 2rem;
-  align-items: center;
+  gap: 1.5rem 2rem;
   justify-content: space-between;
   font-family: var(--font-display);
   font-size: var(--s-xs);
@@ -604,7 +616,8 @@ a[target="_blank"]:not(.work__media)::after {
   color: var(--on-dark-soft);
 }
 .foot__rows a:hover { color: var(--accent); }
-.foot__docs { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.foot__docs { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.foot__docs a { padding: 0.75rem 0.25rem; margin-inline: -0.25rem; }
 
 /* ===== Просмотр работ ===== */
 
@@ -660,6 +673,15 @@ a[target="_blank"]:not(.work__media)::after {
   color: var(--on-dark-soft);
 }
 
+/* На телефоне стрелки уходят под снимок, чтобы не перекрывать края работы */
+@media (max-width: 600px) {
+  .lightbox { padding: 4.25rem 1rem 5rem; }
+  .lightbox__figure { max-width: 100%; }
+  .lightbox__img { max-height: calc(100vh - 14rem); max-height: calc(100svh - 14rem); }
+  .lightbox__nav--prev,
+  .lightbox__nav--next { top: auto; bottom: 1rem; }
+}
+
 /* ===== Появление ===== */
 
 .js .reveal { opacity: 1; }
@@ -674,9 +696,10 @@ a[target="_blank"]:not(.work__media)::after {
 
 @media (max-width: 960px) {
   .hero__inner { grid-template-columns: 1fr; min-height: 0; }
-  /* Имя сначала, портрет после: на телефоне первый экран показывает кто это */
-  .hero__media { order: 0; max-height: none; }
-  .hero__media img { height: auto; aspect-ratio: 4 / 5; max-height: 58svh; object-position: 50% 24%; }
+  /* Имя сначала, портрет после: на телефоне первый экран показывает кто это.
+     56svh при 4:5 даёт высоту 70svh: на низком окне портрет сужается, а не режется в полосу */
+  .hero__media { order: 0; width: min(100%, 56svh); margin-inline: auto; max-height: none; }
+  .hero__media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: 50% 24%; }
   .hero__text { padding: 1.75rem 0 0.5rem; }
   .about { grid-template-columns: 1fr; }
   .work { grid-template-columns: 1fr; }
@@ -717,6 +740,16 @@ a[target="_blank"]:not(.work__media)::after {
   .hero__actions .btn { flex: 1 1 auto; justify-content: center; }
 }
 
+/* Почта — одна строка без переносов: на узком телефоне уменьшаем кегль, чтобы влезала */
+@media (max-width: 420px) {
+  .contact__mail { font-size: clamp(1.2rem, 7vw, 1.9rem); }
+}
+
+/* Складные экраны ~280 px: неразрывное «Санкт-Петербург, с 2024 года» не должно задавать ширину колонки */
+@media (max-width: 300px) {
+  .lead { font-size: 1.1rem; }
+}
+
 /* ===== Заголовок страницы ===== */
 
 .page-head {
@@ -732,7 +765,7 @@ a[target="_blank"]:not(.work__media)::after {
 
 .brand-logos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -820,7 +853,7 @@ h2 + p, h2 + div, h2 + ul, h2 + ol { margin-top: 0; }
 
 /* ===== Подчёркивание в меню ===== */
 
-.bar__nav a { position: relative; border-bottom: 0; min-height: 44px; display: inline-flex; align-items: center; }
+.bar__nav a { position: relative; border-bottom: 0; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
 .bar__nav a::after {
   content: "";
   position: absolute;

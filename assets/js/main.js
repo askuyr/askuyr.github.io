@@ -31,6 +31,19 @@
       if (event.target.closest("a")) setMenu(false);
     });
 
+    /* Тап мимо панели или уход фокуса в страницу закрывают меню */
+    doc.addEventListener("click", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (event.target.closest("#nav") || event.target.closest("#navToggle")) return;
+      setMenu(false);
+    });
+
+    doc.addEventListener("focusin", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (event.target === toggle || nav.contains(event.target)) return;
+      setMenu(false);
+    });
+
     doc.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         setMenu(false);
