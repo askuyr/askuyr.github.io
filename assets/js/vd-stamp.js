@@ -8,7 +8,7 @@
     'vd-stamp .vd-stamp__mark{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}' +
     'vd-stamp .vd-stamp__logo{width:13px;height:13px;flex:none}' +
     'vd-stamp .vd-stamp__box{display:inline-block;border:1px solid currentColor;padding:3px 6px;font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;opacity:.85;white-space:nowrap}' +
-    'vd-stamp .vd-stamp__box i{font-style:normal;opacity:.6;margin-left:.25em}' +
+    'vd-stamp .vd-stamp__box i{font-style:normal;margin-left:.25em}' +
     'vd-stamp .vd-stamp__year{font-size:10px;letter-spacing:.1em;opacity:.65}' +
     'vd-stamp .vd-stamp__note{opacity:.8;max-width:none}' +
     'vd-stamp .vd-stamp__note a{color:inherit;text-decoration:underline;text-underline-offset:2px;padding-block:.75rem}' +

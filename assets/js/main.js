@@ -90,6 +90,59 @@
     reveals.forEach(reveal);
   }
 
+  /* ---------- движение: маски, прогресс и портрет ---------- */
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!motion.matches) {
+    doc.documentElement.classList.add("motion-ok");
+
+    /* Текст остаётся цельным для читалки: маска лишь прячет его при входе. */
+    var title = doc.querySelector(".hero .mega, .page-head h1:not(.mega)");
+    if (title) {
+      var titleText = doc.createElement("span");
+      titleText.className = "motion-title";
+      while (title.firstChild) titleText.appendChild(title.firstChild);
+      title.appendChild(titleText);
+    }
+
+    Array.prototype.forEach.call(doc.querySelectorAll(".facts li"), function (item, i) {
+      item.style.setProperty("--fact-delay", (0.65 + i * 0.12) + "s");
+    });
+
+    var heroImage = doc.querySelector(".hero__media img");
+    var scrollFrame = 0;
+    var paintScroll = function () {
+      var limit = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+      doc.documentElement.style.setProperty("--scroll-progress", Math.min(1, window.scrollY / limit).toFixed(4));
+      if (heroImage) {
+        /* Небольшой ход остаётся внутри увеличенного кадра и не обнажает края. */
+        var offset = Math.min(28, Math.max(0, window.scrollY) * 0.04);
+        heroImage.style.setProperty("--hero-y", offset.toFixed(2) + "px");
+      }
+      scrollFrame = 0;
+    };
+    var onScroll = function () {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(paintScroll);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    paintScroll();
+
+    var heroMedia = doc.querySelector(".hero__media");
+    if (heroMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      heroMedia.addEventListener("pointermove", function (event) {
+        var bounds = heroMedia.getBoundingClientRect();
+        heroImage.style.setProperty("--pointer-x", (((event.clientX - bounds.left) / bounds.width - 0.5) * 10).toFixed(2) + "px");
+        heroImage.style.setProperty("--pointer-y", (((event.clientY - bounds.top) / bounds.height - 0.5) * 8).toFixed(2) + "px");
+      });
+      heroMedia.addEventListener("pointerleave", function () {
+        heroImage.style.setProperty("--pointer-x", "0px");
+        heroImage.style.setProperty("--pointer-y", "0px");
+      });
+    }
+  }
+
   /* ---------- просмотр работ ---------- */
   var box = doc.getElementById("lightbox");
 
@@ -100,6 +153,12 @@
     var lbCount = doc.getElementById("lbCount");
     var index = 0;
     var lastFocus = null;
+    var page = [doc.querySelector(".skip"), doc.querySelector("header"), doc.querySelector("main"), doc.querySelector("footer")].filter(Boolean);
+
+    /* Фон диалога нельзя сфокусировать с клавиатуры */
+    var setPageInert = function (inert) {
+      page.forEach(function (el) { el.inert = inert; });
+    };
 
     var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
@@ -115,15 +174,17 @@
     };
 
     var open = function (i) {
-      lastFocus = doc.activeElement;
+      lastFocus = links[i];
       show(i);
       box.hidden = false;
+      setPageInert(true);
       doc.body.style.overflow = "hidden";
       doc.getElementById("lbClose").focus();
     };
 
     var close = function () {
       box.hidden = true;
+      setPageInert(false);
       doc.body.style.overflow = "";
       if (lastFocus) lastFocus.focus();
     };
@@ -145,6 +206,18 @@
 
     doc.addEventListener("keydown", function (event) {
       if (box.hidden) return;
+      if (event.key === "Tab") {
+        var controls = box.querySelectorAll("button");
+        var first = controls[0];
+        var last = controls[controls.length - 1];
+        if (event.shiftKey && doc.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && doc.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
       if (event.key === "Escape") close();
       if (event.key === "ArrowLeft") show(index - 1);
       if (event.key === "ArrowRight") show(index + 1);
