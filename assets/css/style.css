@@ -936,8 +936,8 @@ h2 + p, h2 + div, h2 + ul, h2 + ol { margin-top: 0; }
 .motion-ok .page-head .motion-title { animation: title-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .motion-ok .facts li { animation: soft-in 0.7s var(--ease) var(--fact-delay, 0.65s) both; }
 
-/* Одна шторка на карточку: изображение видно сразу, скрывает его только декор. */
-.motion-ok .work__media::after {
+/* Шторка нужна только самостоятельным reveal-карточкам: внутри reveal-секции она не должна перекрывать изображение. */
+.motion-ok .work.reveal .work__media::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -946,7 +946,7 @@ h2 + p, h2 + div, h2 + ul, h2 + ol { margin-top: 0; }
   transform-origin: right;
   pointer-events: none;
 }
-.motion-ok .work.is-in .work__media::after { animation: shutter-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; }
+.motion-ok .work.reveal.is-in .work__media::after { animation: shutter-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; }
 .motion-ok .work__media img { transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1); }
 .motion-ok .work__media:hover img { transform: scale(1.055); }
 .motion-ok .work__media:hover img.is-poster { transform: none; }
