@@ -109,6 +109,7 @@ assets/js/heavy.js         WebGL-фон, 3D-тилт, лист с инерцие
 assets/js/vd-stamp.js      веб-компонент подписи «Задизайнено в студии»
 assets/fonts/*.woff2       Oswald и Jost
 assets/img/*               портрет, снимки работ, OG-картинка, иконки
+assets/img/*-<ширина>.webp респонсивные WebP-производные для <picture> (q80, 400–1600 px)
 assets/img/logo-*.svg      логотип «Воронков Дизайн»: знак и знак с подписью
 assets/img/brand/*         знак «Нового поколения» в вариантах
 assets/docs/*.pdf|docx     резюме
@@ -125,6 +126,7 @@ assets/docs/*.pdf|docx     резюме
   `vizitka-sarto-preview.jpg`, `vizitka-sarto-front.png`, `vizitka-sarto-back.png`,
   `vizitka-grigoryan-preview.jpg`, `vizitka-grigoryan-front.png`, `vizitka-grigoryan-back.png`.
 - Портрет — `assets/img/portrait.jpg` (используется на главной, «О себе» и в OG).
+- Картинки в разметке — `<picture>`: WebP-производные `имя-<ширина>.webp` + оригинал jpg/png фолбэком; лайтбокс, OG и JSON-LD по-прежнему ссылаются на оригинал. При замене снимка перегенерируй его WebP-варианты (Pillow, quality 80, ширины из `srcset` на странице).
 
 ## Резюме
 
