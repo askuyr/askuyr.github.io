@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/heavy.css">
 <script>document.documentElement.classList.add('js');</script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 
 <script type="application/ld+json">
 {
@@ -62,6 +63,7 @@
       <a href="about.html">О себе</a>
       <a href="contacts.html">Контакты</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Светлая тема"><span aria-hidden="true"></span></button>
     <a class="bar__cta" href="assets/docs/voronkov-resume.pdf" download>Резюме</a>
     <button class="bar__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
       <span></span><span></span>
@@ -98,12 +100,19 @@
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__set"><span>Контент</span><span>Печать</span><span>Фирменный стиль</span><span>Сайты</span><span>Видео</span><span>Мероприятия</span></div>
+      <div class="marquee__set"><span>Контент</span><span>Печать</span><span>Фирменный стиль</span><span>Сайты</span><span>Видео</span><span>Мероприятия</span></div>
+    </div>
+  </div>
+
   <!-- ================= РАБОТЫ ================= -->
   <section class="section">
     <div class="wrap">
       <div class="reveal">
         <div class="sec-head">
-          <h2>Работы</h2>
+          <h2 data-scramble="Работы">Работы</h2>
           <p>Семь работ: фирменный стиль, афиша, две визитки и три сайта в публикации.</p>
         </div>
 
@@ -219,7 +228,7 @@
   <section class="section">
     <div class="wrap reveal">
       <div class="sec-head">
-        <h2>Обсудим проект</h2>
+        <h2 data-scramble="Обсудим проект">Обсудим проект</h2>
         <p>Оформление, тексты, мероприятия и сайты. Отвечаю в тот же день.</p>
       </div>
       <a class="contact__mail" href="mailto:denisvoronkov486@gmail.com">denisvoronkov486@gmail.com</a>
@@ -263,5 +272,6 @@
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/vd-stamp.js" defer></script>
 <script src="assets/js/heavy.js" defer></script>
+<script src="assets/js/extras.js" defer></script>
 </body>
 </html>

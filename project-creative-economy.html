@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/heavy.css">
 <script>document.documentElement.classList.add('js');</script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,6 +50,7 @@
       <a href="about.html">О себе</a>
       <a href="contacts.html">Контакты</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Светлая тема"><span aria-hidden="true"></span></button>
     <a class="bar__cta" href="works.html">Все работы</a>
     <button class="bar__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
   </div>
@@ -142,5 +144,6 @@
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/vd-stamp.js" defer></script>
 <script src="assets/js/heavy.js" defer></script>
+<script src="assets/js/extras.js" defer></script>
 </body>
 </html>

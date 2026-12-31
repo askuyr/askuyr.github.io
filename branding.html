@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/heavy.css">
 <script>document.documentElement.classList.add('js');</script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -41,6 +42,7 @@
       <a href="#palette">Палитра</a>
       <a href="works.html">Работы</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Светлая тема"><span aria-hidden="true"></span></button>
     <a class="bar__cta" href="works.html">Все работы</a>
     <button class="bar__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
       <span></span><span></span>
@@ -129,5 +131,6 @@
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/vd-stamp.js" defer></script>
 <script src="assets/js/heavy.js" defer></script>
+<script src="assets/js/extras.js" defer></script>
 </body>
 </html>
