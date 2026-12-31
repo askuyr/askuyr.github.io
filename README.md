@@ -106,6 +106,7 @@ assets/css/heavy.css       тяжёлые эффекты: фон, тилт, ли
 assets/js/main.js          меню, появление блоков, просмотр, копирование почты
 assets/js/extras.js        темы, скрэмбл, счётчики, курсор
 assets/js/heavy.js         WebGL-фон, 3D-тилт, лист с инерцией, плавный скролл
+assets/js/vd-stamp.js      веб-компонент подписи «Задизайнено в студии»
 assets/fonts/*.woff2       Oswald и Jost
 assets/img/*               портрет, снимки работ, OG-картинка, иконки
 assets/img/logo-*.svg      логотип «Воронков Дизайн»: знак и знак с подписью

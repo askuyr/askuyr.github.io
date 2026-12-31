@@ -85,8 +85,8 @@
     var scrollGoal = 0;
     var px = 0, py = 0, tx = 0, ty = 0;
 
-    /* режим экономии трафика и reduced-motion получают статичный кадр */
-    var animated = !reduce && !saveData;
+    /* reduced-motion, Save-Data и слабый CPU получают статичный кадр */
+    var animated = !reduce && !saveData && !lowPower;
 
     var size = function () {
       var dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5);

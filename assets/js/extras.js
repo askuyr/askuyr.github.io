@@ -10,18 +10,21 @@
   /* ---------- светлая и тёмная тема ---------- */
   var toggle = doc.getElementById("themeToggle");
 
+  var paintToggle = function (light) {
+    if (!toggle) return;
+    toggle.setAttribute("aria-pressed", light ? "true" : "false");
+    toggle.setAttribute("aria-label", light ? "Тёмная тема" : "Светлая тема");
+  };
+
   var setTheme = function (light) {
     if (light) root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
-    if (toggle) {
-      toggle.setAttribute("aria-pressed", light ? "true" : "false");
-      toggle.setAttribute("aria-label", light ? "Тёмная тема" : "Светлая тема");
-    }
+    paintToggle(light);
     try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (error) { /* приватный режим */ }
   };
 
   if (toggle) {
-    toggle.setAttribute("aria-pressed", root.getAttribute("data-theme") === "light" ? "true" : "false");
+    paintToggle(root.getAttribute("data-theme") === "light");
     toggle.addEventListener("click", function () {
       setTheme(root.getAttribute("data-theme") !== "light");
     });
